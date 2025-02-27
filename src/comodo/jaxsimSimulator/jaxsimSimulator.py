@@ -169,6 +169,15 @@ class JaxsimSimulator(Simulator):
                     f"Invalid contact model type: {self._contact_model_type}"
                 )
 
+        model = js.model.JaxSimModel.build_from_model_description(
+            model_description=robot_model.urdf_string,
+            model_name=robot_model.robot_name,
+            contact_model=contact_model,
+            contact_params=contact_params,
+            integrator=js.model.IntegratorType.RungeKutta4,
+            time_step=self._dt,
+        )
+
         if contact_params is None:
             match self._contact_model_type:
                 case JaxsimContactModelEnum.RIGID:
@@ -191,14 +200,8 @@ class JaxsimSimulator(Simulator):
                     raise ValueError(
                         f"Invalid contact model type: {self._contact_model_type}"
                     )
-
-        model = js.model.JaxSimModel.build_from_model_description(
-            model_description=robot_model.urdf_string,
-            model_name=robot_model.robot_name,
-            contact_model=contact_model,
-            contact_params=contact_params,
-            time_step=self._dt,
-        )
+        with model.editable(validate=False) as model:
+            model.contacts_params = contact_params
 
         self._model = js.model.reduce(
             model=model,
