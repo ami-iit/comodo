@@ -335,7 +335,7 @@ class JaxsimSimulator(Simulator):
 
             with self._data.switch_velocity_representation(VelRepr.Mixed):
 
-                self._link_contact_forces = js.contact_model.link_contact_forces(
+                self._link_contact_forces, _ = js.contact.link_contact_forces(
                     model=self._model,
                     data=self._data,
                     joint_torques=self._tau,
