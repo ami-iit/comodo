@@ -41,7 +41,6 @@ logger.addHandler(console_handler)
 class JaxsimContactModelEnum(enum.IntEnum):
     RIGID = enum.auto()
     RELAXED_RIGID = enum.auto()
-    VISCO_ELASTIC = enum.auto()
     SOFT = enum.auto()
 
 
@@ -163,8 +162,6 @@ class JaxsimSimulator(Simulator):
                 contact_model = jaxsim.rbda.contacts.RigidContacts.build()
             case JaxsimContactModelEnum.RELAXED_RIGID:
                 contact_model = jaxsim.rbda.contacts.RelaxedRigidContacts.build()
-            case JaxsimContactModelEnum.VISCO_ELASTIC:
-                contact_model = jaxsim.rbda.contacts.ViscoElasticContacts.build()
             case JaxsimContactModelEnum.SOFT:
                 contact_model = jaxsim.rbda.contacts.SoftContacts.build()
             case _:
@@ -182,9 +179,9 @@ class JaxsimSimulator(Simulator):
                     contact_params = (
                         jaxsim.rbda.contacts.RelaxedRigidContactsParams.build()
                     )
-                case JaxsimContactModelEnum.VISCO_ELASTIC | JaxsimContactModelEnum.SOFT:
+                case JaxsimContactModelEnum.SOFT:
                     contact_params = js.contact.estimate_good_contact_parameters(
-                        model=self._model,
+                        model=model,
                         number_of_active_collidable_points_steady_state=8,
                         max_penetration=0.002_5,
                         damping_ratio=1.0,
@@ -304,24 +301,13 @@ class JaxsimSimulator(Simulator):
 
         for _ in range(n_step):
 
-            if self._contact_model_type is JaxsimContactModelEnum.VISCO_ELASTIC:
-
-                self._data = jaxsim.rbda.contacts.visco_elastic.step(
-                    model=self._model,
-                    data=self._data,
-                    link_forces=None,
-                    joint_force_references=self._tau,
-                )
-
-            else:
-
-                # All other contact models
-                self._data = js.model.step(
-                    model=self._model,
-                    data=self._data,
-                    # link_forces=None,
-                    joint_force_references=self._tau,
-                )
+            # All other contact models
+            self._data = js.model.step(
+                model=self._model,
+                data=self._data,
+                # link_forces=None,
+                joint_force_references=self._tau,
+            )
 
             if not dry_run:
                 # Advance simulation time
