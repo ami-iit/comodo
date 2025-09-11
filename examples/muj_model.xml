@@ -91,7 +91,7 @@
             <geom pos="-0.0105 0.0686 0.3499" quat="0.707107 0 0 0.707107" type="mesh" contype="0" conaffinity="0" rgba="0.7 0.7 0.7 1" mesh="sim_ecub_r_upper_leg_prt" />
             <body name="r_lower_leg" pos="0.0106 0.00789999 -0.1797" quat="0 1 -5.9369e-07 0" gravcomp="0">
               <inertial pos="0.0011585 0.0062002 0.214259" quat="0.00842304 0.725858 -0.687437 0.0221305" mass="3.74161" diaginertia="0.0473358 0.0460276 0.00468999" />
-              <joint name="r_knee" pos="0 0 0" axis="0 1 0" range="-1.22173 0.0872665" damping="2" />
+              <joint name="r_knee" pos="0 0 0" axis="0 1 0" range="-2.8173 0.0172665" damping="2" />
               <geom pos="-0.0211 -0.0607 -0.5296" quat="0 0.707107 -0.707107 0" type="mesh" contype="0" conaffinity="0" rgba="0.3 0.3 0.3 1" mesh="sim_ecub_r_lower_leg_prt" />
               <body name="r_ankle_1" pos="0 0.0319 0.321" quat="0 1 0 0" gravcomp="0">
                 <inertial pos="-0.0013672 -0.0006602 -0.014087" quat="0.416612 0.576846 0.372407 0.595816" mass="0.348128" diaginertia="0.000597996 0.000440984 0.000246481" />
@@ -124,7 +124,7 @@
             <geom pos="-0.01055 -0.0686 0.3499" quat="0.707107 0 0 0.707107" type="mesh" contype="0" conaffinity="0" rgba="0.7 0.7 0.7 1" mesh="sim_ecub_l_upper_leg_prt" />
             <body name="l_lower_leg" pos="0.0106 -0.0079 -0.1797" quat="0 1 0 0" gravcomp="0">
               <inertial pos="0.0013845 -0.0061871 0.21426" quat="-0.0218229 0.692096 -0.721423 -0.00870268" mass="3.74161" diaginertia="0.0473316 0.0460262 0.00468891" />
-              <joint name="l_knee" pos="0 0 0" axis="0 1 0" range="-1.22173 0.0872665" damping="2" />
+              <joint name="l_knee" pos="0 0 0" axis="0 1 0" range="-2.82173 0.0172665" damping="2" />
               <geom pos="-0.02115 0.0607 -0.5296" quat="0 0.707107 -0.707107 0" type="mesh" contype="0" conaffinity="0" rgba="0.3 0.3 0.3 1" mesh="sim_ecub_l_lower_leg_prt" />
               <body name="l_ankle_1" pos="0 -0.0319 0.321" quat="0 1 0 0" gravcomp="0">
                 <inertial pos="-0.0013852 0.0006602 -0.014087" quat="0.592894 0.375471 0.580004 0.413634" mass="0.348128" diaginertia="0.000597982 0.00044068 0.000246741" />
