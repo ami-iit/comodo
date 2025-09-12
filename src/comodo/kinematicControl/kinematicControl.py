@@ -20,6 +20,8 @@ class KinematicControlSquat(Controller):
         self.com_fun = robot_model.CoM_position_fun()
         super().__init__(frequency, robot_model)
 
+    def set_velocity_limits(self, velocity_limits):
+        self.velocity_limits = velocity_limits
     def define_tasks(self, parameters: InverseKinematicsParamTuning):
         self.robot_velocity_name = "robotVelocity"
         # # Set the parameters ik
@@ -237,6 +239,7 @@ class KinematicControlSquat(Controller):
         # GET IK RESULTS
         base_velocity = self.solver.get_output().base_velocity
         joint_vel = self.solver.get_output().joint_velocity
+        joint_vel = np.clip(joint_vel, -self.velocity_limits, self.velocity_limits)
         self.system.set_control_input((base_velocity.coeffs(), joint_vel))
         self.integrator.integrate(
             datetime.timedelta(seconds=0), datetime.timedelta(seconds=self.frequency)
@@ -258,6 +261,7 @@ class KinematicControlSquat(Controller):
                 manif_rot, manifpy.SO3Tangent.Zero()
             )
             self.solver.get_task("ROOT_TASK").set_set_point(self.H_b[:3, 3], np.zeros(3))
+   
     def update_task_references(
         self,
         com,

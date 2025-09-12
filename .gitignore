@@ -8,7 +8,8 @@ __pycache__/
 
 # C extensions
 *.so
-
+# mat file 
+*.mat
 # Distribution / packaging
 .Python
 build/

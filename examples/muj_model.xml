@@ -95,11 +95,11 @@
               <geom pos="-0.0211 -0.0607 -0.5296" quat="0 0.707107 -0.707107 0" type="mesh" contype="0" conaffinity="0" rgba="0.3 0.3 0.3 1" mesh="sim_ecub_r_lower_leg_prt" />
               <body name="r_ankle_1" pos="0 0.0319 0.321" quat="0 1 0 0" gravcomp="0">
                 <inertial pos="-0.0013672 -0.0006602 -0.014087" quat="0.416612 0.576846 0.372407 0.595816" mass="0.348128" diaginertia="0.000597996 0.000440984 0.000246481" />
-                <joint name="r_ankle_pitch" pos="0 0 0" axis="0 1 0" range="-0.785398 0.785398" damping="2" />
+                <joint name="r_ankle_pitch" pos="0 0 0" axis="0 1 0" range="-1.04 0.5" damping="2" />
                 <geom pos="-0.0211 0.0926 0.8506" quat="0.707107 0 0 0.707107" type="mesh" contype="0" conaffinity="0" rgba="0.7 0.7 0.7 1" mesh="sim_ecub_r_ankle_1_prt" />
                 <body name="r_ankle_2" pos="-0.05275 0.0182 -0.035" gravcomp="0">
                   <inertial pos="0.0575787 -4.46421e-05 -0.0459216" quat="0.433467 0.556899 0.569284 0.421764" mass="2.98403" diaginertia="0.0126381 0.0123128 0.00281249" />
-                  <joint name="r_ankle_roll" pos="0 0 0" axis="-1 0 0" range="-0.436332 0.436332" damping="2" />
+                  <joint name="r_ankle_roll" pos="0 0 0" axis="-1 0 0" range="-0.34 0.34" damping="2" />
                   <geom pos="0.03165 0.0744 0.8856" quat="0.707107 0 0 0.707107" type="mesh" contype="0" conaffinity="0" rgba="0.3 0.3 0.3 1" mesh="sim_ecub_r_ankle_2_prt" />
                   <geom pos="0.0316 0.0744 0.8856" quat="0.707107 0 0 0.707107" type="mesh" rgba="1 0.51 0 1"  mesh="sim_ecub_r_foot_rear_prt" />
                   <geom pos="0.03165 0.0744 0.8856" quat="0.707107 0 0 0.707107" type="mesh" rgba="1 0.51 0 1"  mesh="sim_ecub_r_foot_front_prt" />
@@ -128,11 +128,11 @@
               <geom pos="-0.02115 0.0607 -0.5296" quat="0 0.707107 -0.707107 0" type="mesh" contype="0" conaffinity="0" rgba="0.3 0.3 0.3 1" mesh="sim_ecub_l_lower_leg_prt" />
               <body name="l_ankle_1" pos="0 -0.0319 0.321" quat="0 1 0 0" gravcomp="0">
                 <inertial pos="-0.0013852 0.0006602 -0.014087" quat="0.592894 0.375471 0.580004 0.413634" mass="0.348128" diaginertia="0.000597982 0.00044068 0.000246741" />
-                <joint name="l_ankle_pitch" pos="0 0 0" axis="0 1 0" range="-0.785398 0.785398" damping="2" />
+                <joint name="l_ankle_pitch" pos="0 0 0" axis="0 1 0" range="-1.04 0.5" damping="2" />
                 <geom pos="-0.02115 -0.0926 0.8506" quat="0.707107 0 0 0.707107" type="mesh" contype="0" conaffinity="0" rgba="0.7 0.7 0.7 1" mesh="sim_ecub_l_ankle_1_prt" />
                 <body name="l_ankle_2" pos="-0.05275 -0.0182 -0.035" gravcomp="0">
                   <inertial pos="0.0575766 -5.0584e-05 -0.0459216" quat="0.429696 0.561483 0.564872 0.425462" mass="2.98403" diaginertia="0.0126364 0.0123084 0.00280439" />
-                  <joint name="l_ankle_roll" pos="0 0 0" axis="1 0 0" range="-0.436332 0.436332" damping="2" />
+                  <joint name="l_ankle_roll" pos="0 0 0" axis="1 0 0" range="-0.346332 0.346332" damping="2" />
                   <geom pos="0.0316 -0.0744 0.8856" quat="0.707107 0 0 0.707107" type="mesh" contype="0" conaffinity="0" rgba="0.3 0.3 0.3 1" mesh="sim_ecub_l_ankle_2_prt" />
                   <geom pos="0.0316 -0.0744 0.8856" quat="0.707107 0 0 0.707107" type="mesh" rgba="1 0.51 0 1" mesh="sim_ecub_l_foot_front_prt" />
                   <geom pos="0.0316 -0.0744 0.8856" quat="0.707107 0 0 0.707107" type="mesh" rgba="1 0.51 0 1" mesh="sim_ecub_l_foot_rear_prt" />

@@ -88,6 +88,14 @@ class RobotModel(KinDynComputations):
         self.left_leg_indexes = left_leg_indexes
         self.torso_indexes = torso_indexes
 
+    def set_torque_limits(self, torque_lim):
+        
+        if(len(torque_lim) != self.NDoF):
+            raise ValueError("The lenght of the torque limits must be equal to the number of DoF"
+                             f" {len(torque_lim)} != {self.NDoF}"
+                             )
+        self.torque_limits = torque_lim
+
     def get_idyntree_kyndyn(self):
         model_loader = iDynTree.ModelLoader()
         model_loader.loadReducedModelFromString(

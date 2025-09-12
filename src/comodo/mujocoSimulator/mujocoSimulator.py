@@ -114,6 +114,7 @@ class MujocoSimulator(Simulator):
                     kp_muj * (self.desired_pos - s)
                     - kd_muj * s_dot
                 )
+                ctrl = np.clip(ctrl, -self.robot_model.torque_limits, self.robot_model.torque_limits)
                 self.data.ctrl = ctrl
                 np.copyto(self.data.ctrl, ctrl)
                 mujoco.mj_step(self.model, self.data)
