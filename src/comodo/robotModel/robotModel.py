@@ -14,27 +14,47 @@ from pathlib import Path
 
 
 class RobotModel(KinDynComputations):
-    def __init__(
-        self,
-        urdfstring: str,
-        robot_name: str,
-        joint_name_list: list,
-        base_link: str = "root_link",
-        left_foot: str = "l_sole",
-        right_foot: str = "r_sole",
-        torso: str = "chest",
-        right_foot_rear_link_name: str = "r_foot_rear",
-        right_foot_front_link_name: str = "r_foot_front",
-        left_foot_rear_link_name: str = "l_foot_rear",
-        left_foot_front_link_name: str = "l_foot_front",
-        kp_pos_control: np.float32 = np.array(
-            [35 * 70.0, 35 * 70.0, 35 * 40.0, 35 * 100.0, 35 * 100.0, 35 * 100.0,35 * 70.0, 35 * 70.0, 35 * 40.0, 35 * 100.0, 35 * 100.0, 35 * 100.0,20 * 5.745, 20 * 5.745, 20 * 5.745, 20 * 1.745,20 * 5.745, 20 * 5.745, 20 * 5.745, 20 * 1.745]
-        ),
-        kd_pos_control: np.float32= np.array([15 * 0.15, 15 * 0.15, 15 * 0.35, 15 * 0.15, 15 * 0.15, 15 * 0.15,15 * 0.15, 15 * 0.15, 15 * 0.35, 15 * 0.15, 15 * 0.15, 15 * 0.15,4 * 5.745, 4 * 5.745, 4 * 5.745, 4 * 1.745,4 * 5.745, 4 * 5.745, 4 * 5.745, 4 * 1.745])
-    ) -> None:
+    def __init__(self,urdf_string, robot_name, joint_name_list, **kwargs):
         self.collision_keyword = "_collision"
         self.visual_keyword = "_visual"
-        self.urdf_string = urdfstring
+
+        # Set defaults
+        base_link = kwargs.get("base_link", "root_link")
+        left_foot = kwargs.get("left_foot", "l_sole")
+        right_foot = kwargs.get("right_foot", "r_sole")
+        torso = kwargs.get("torso", "chest")
+        right_foot_rear_link_name = kwargs.get("right_foot_rear_link_name", "r_foot_rear")
+        right_foot_front_link_name = kwargs.get("right_foot_front_link_name", "r_foot_front")
+        left_foot_rear_link_name = kwargs.get("left_foot_rear_link_name", "l_foot_rear")
+        left_foot_front_link_name = kwargs.get("left_foot_front_link_name", "l_foot_front")
+        kp_pos_control = kwargs.get(
+            "kp_pos_control",
+            np.array([
+                35 * 70.0, 
+                35 * 70.0,
+                35 * 40.0,
+                0.0*35 * 100.0,
+                35 * 100.0,
+                35 * 100.0,
+                35 * 70.0,
+                35 * 70.0,
+                35 * 40.0,
+                0.0*35 * 100.0, 35 * 100.0, 35 * 100.0,
+                20 * 5.745, 20 * 5.745, 20 * 5.745, 20 * 1.745, 20 * 5.745, 20 * 5.745,
+                20 * 5.745, 20 * 1.745
+            ])
+        )
+        kd_pos_control = kwargs.get(
+            "kd_pos_control",
+            np.array([
+                15 * 0.15, 15 * 0.15, 15 * 0.35, 15 * 0.15, 15 * 0.15, 15 * 0.15,
+                15 * 0.15, 15 * 0.15, 15 * 0.35, 15 * 0.15, 15 * 0.15, 15 * 0.15,
+                4 * 5.745, 4 * 5.745, 4 * 5.745, 4 * 1.745, 4 * 5.745, 4 * 5.745,
+                4 * 5.745, 4 * 1.745
+            ])
+        )
+
+        self.urdf_string = urdf_string
         self.robot_name = robot_name
         self.joint_name_list = joint_name_list
         self.base_link = base_link
@@ -47,21 +67,21 @@ class RobotModel(KinDynComputations):
         self.left_foot_front_ct = left_foot_front_link_name + self.collision_keyword
 
         self.remote_control_board_list = [
-            "/" + self.robot_name + "/torso",
-            "/" + self.robot_name + "/left_arm",
-            "/" + self.robot_name + "/right_arm",
-            "/" + self.robot_name + "/left_leg",
-            "/" + self.robot_name + "/right_leg",
+            "/" + str(self.robot_name) + "/torso",
+            "/" + str(self.robot_name) + "/left_arm",
+            "/" + str(self.robot_name) + "/right_arm",
+            "/" + str(self.robot_name) + "/left_leg",
+            "/" + str(self.robot_name) + "/right_leg",
         ]
 
         self.kp_position_control = kp_pos_control
-        self.kd_position_control = kd_pos_control 
+        self.kd_position_control = kd_pos_control
         self.ki_position_control = 10 * self.kd_position_control
         self.gravity = iDynTree.Vector3()
         self.gravity.zero()
         self.gravity.setVal(2, -9.81)
         self.H_b = iDynTree.Transform()
-        super().__init__(urdfstring, self.joint_name_list, self.base_link)
+        super().__init__(urdf_string, joint_name_list, base_link)
         self.H_left_foot = self.forward_kinematics_fun(self.left_foot_frame)
         self.H_right_foot = self.forward_kinematics_fun(self.right_foot_frame)
 
@@ -276,16 +296,50 @@ class RobotModel(KinDynComputations):
             if elem.tag == "robot":
                 robot_el = elem
                 break
-        mujoco_el = ET.Element("mujoco")
-        compiler_el = ET.Element("compiler")
-        compiler_el.set("discardvisual", "false")
-        if not (meshes is None):
-            compiler_el.set("meshdir", str(meshes))
-        mujoco_el.append(compiler_el)
-        robot_el.append(mujoco_el)
+        # mujoco_el = ET.Element("mujoco")
+        # compiler_el = ET.Element("compiler")
+        # compiler_el.set("discardvisual", "false")
+        # if not (meshes is None):
+        #     compiler_el.set("meshdir", str(meshes))
+        # compiler_el.set("angle", "radian")
+        # compiler_el.set("autolimits", "true")
+        # print("adding mujco ")
+        # mujoco_el.append(compiler_el)
+        # robot_el.append(mujoco_el)
         # Convert the XML tree to a string
         robot_urdf_string_original = ET.tostring(root)
         return robot_urdf_string_original
+
+    def set_mujoco_actuator(self, mujoco_str):
+        mujoco_model = mujoco.MjModel.from_xml_string(mujoco_str)
+        path_temp_xml = tempfile.NamedTemporaryFile(mode="w+")
+        mujoco.mj_saveLastXML(path_temp_xml.name, mujoco_model)
+
+        # Adding the Motors
+        tree = ET.parse(path_temp_xml)
+        root = tree.getroot()
+
+        mujoco_elem = None
+        for elem in root.iter():
+            if elem.tag == "mujoco":
+                mujoco_elem = elem
+                break
+        actuator_entry = ET.Element("actuator")
+
+        for name_joint in self.joint_name_list:
+            new_motor_entry = ET.Element("motor")
+            new_motor_entry.set("name", name_joint)
+            new_motor_entry.set("joint", name_joint)
+            new_motor_entry.set(
+                "gear", "1"
+            )  # This can be changed to direclty give motor torques
+            new_motor_entry.set(
+                "ctrlrange", "-100 100"
+            )  # Also this can be changed to give the exact motor limits
+            actuator_entry.append(new_motor_entry)
+        mujoco_elem.append(actuator_entry)
+
+        return ET.tostring(root, encoding="unicode")
 
     def get_mujoco_model(self):
         urdf_string = self.get_mujoco_urdf_string()
@@ -303,20 +357,20 @@ class RobotModel(KinDynComputations):
             if elem.tag == "mujoco":
                 mujoco_elem = elem
                 break
-        actuator_entry = ET.Element("actuator")
+        # actuator_entry = ET.Element("actuator")
 
-        for name_joint in self.mujoco_joint_order:
-            new_motor_entry = ET.Element("motor")
-            new_motor_entry.set("name", name_joint)
-            new_motor_entry.set("joint", name_joint)
-            new_motor_entry.set(
-                "gear", "1"
-            )  # This can be changed to direclty give motor torques
-            new_motor_entry.set(
-                "ctrlrange", "-100 100"
-            )  # Also this can be changed to give the exact motor limits
-            actuator_entry.append(new_motor_entry)
-        mujoco_elem.append(actuator_entry)
+        # for name_joint in self.mujoco_joint_order:
+        #     new_motor_entry = ET.Element("motor")
+        #     new_motor_entry.set("name", name_joint)
+        #     new_motor_entry.set("joint", name_joint)
+        #     new_motor_entry.set(
+        #         "gear", "1"
+        #     )  # This can be changed to direclty give motor torques
+        #     new_motor_entry.set(
+        #         "ctrlrange", "-100 100"
+        #     )  # Also this can be changed to give the exact motor limits
+        #     actuator_entry.append(new_motor_entry)
+        # mujoco_elem.append(actuator_entry)
 
         # Adding various assets
 
