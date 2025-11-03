@@ -85,13 +85,13 @@ tqdm = "*"
 
 [tool.pixi.feature.hippopt.dependencies]
 liecasadi = "*"
-ffmepg-python = "*"
+ffmpeg-python = "*"
 meshcat-python = "*"
 
 [tool.pixi.feature.hippopt.pypi-dependencies]
 hippopt = { git = "git+https://github.com/ami-iit/hippopt.git"}
 
-[environments]
+[tool.pixi.environments]
 jaxsim = { features = ["jaxsim"], solve-group = "default" }
 mujoco = { features = ["mujoco"], solve-group = "default" }
 drake = { features = ["drake"], solve-group = "default" }
